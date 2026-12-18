@@ -1,0 +1,4 @@
+Apple M1 Pro, Darwin 25.5.0
+Python 3.10.6, PyTorch 2.14.1, threads 1, NNPACK off
+Batch 32, horizon 24, 3 rounds, 5 batches, 5 checkpoints, randomized within each block.
+Wall time covers forward pass and interpolation, with warm-up and preloaded CPU tensors.

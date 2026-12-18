@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite this project for the additional experiments and Shabani et al. for Scaleformer."
+title: "Scaleformer Loops: When does another refinement pass help?"
+authors:
+  - family-names: Karyagin
+    given-names: Timofey
+type: software
+license: CC-BY-NC-SA-4.0
+references:
+  - type: conference-paper
+    title: "Scaleformer: Iterative Multi-scale Refining Transformers for Time Series Forecasting"
+    authors:
+      - {family-names: Shabani, given-names: Mohammad Amin}
+      - {family-names: Abdi, given-names: Amir}
+      - {family-names: Meng, given-names: Lili}
+      - {family-names: Sylvain, given-names: Tristan}
+    collection-title: International Conference on Learning Representations
+    year: 2023
+    url: "https://arxiv.org/abs/2206.04038"

@@ -1,0 +1,32 @@
+name: Reproducibility
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  results:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m ruff check loops baselines/etth1 tests
+      - run: python -m pytest -q
+      - run: python -m loops.report --out scratch/results
+      - run: python -m loops.figures --results scratch/results --out scratch/figures
+
+  mechanisms:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r requirements-train.txt pytest
+      - run: python -m pytest -q tests/test_model.py tests/test_etth1.py
